@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Interactive Form</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+}
+
+form{
+width:300px;
+margin:50px auto;
+padding:20px;
+background:white;
+border-radius:8px;
+}
+
+input{
+width:100%;
+padding:8px;
+margin:8px 0;
+}
+
+button{
+padding:10px;
+width:100%;
+background:green;
+color:white;
+border:none;
+}
+
+.error{
+color:red;
+font-size:14px;
+}
+
+.success{
+color:green;
+font-size:16px;
+}
+</style>
+
+</head>
+
+<body>
+
+<form id="myForm">
+
+<h2>Registration Form</h2>
+
+<label>Name</label>
+<input type="text" id="name">
+<div id="nameError" class="error"></div>
+
+<label>Email</label>
+<input type="text" id="email">
+<div id="emailError" class="error"></div>
+
+<label>Password</label>
+<input type="password" id="password">
+<div id="passwordError" class="error"></div>
+
+<button type="submit">Submit</button>
+
+<p id="successMessage" class="success"></p>
+
+</form>
+
+<script>
+
+document.getElementById("myForm").addEventListener("submit", function(event){
+
+event.preventDefault();
+
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+
+let valid = true;
+
+// clear old messages
+document.getElementById("nameError").innerText="";
+document.getElementById("emailError").innerText="";
+document.getElementById("passwordError").innerText="";
+document.getElementById("successMessage").innerText="";
+
+// Name validation
+if(name === ""){
+document.getElementById("nameError").innerText="Name is required";
+valid = false;
+}
+
+// Email validation
+if(!email.includes("@")){
+document.getElementById("emailError").innerText="Enter a valid email";
+valid = false;
+}
+
+// Password validation
+if(password.length < 6){
+document.getElementById("passwordError").innerText="Password must be at least 6 characters";
+valid = false;
+}
+
+// Success message
+if(valid){
+document.getElementById("successMessage").innerText="Form submitted successfully!";
+}
+
+});
+
+</script>
+
+</body>
+</html>

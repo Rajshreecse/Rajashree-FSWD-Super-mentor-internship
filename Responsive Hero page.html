@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Responsive Hero Page</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+}
+
+/* Hero Section */
+.hero{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px;
+    background-color:#f5f5f5;
+}
+
+/* Left text section */
+.hero-text{
+    flex:1;
+    padding:20px;
+}
+
+.hero-text h1{
+    font-size:40px;
+    color:#333;
+}
+
+.hero-text p{
+    font-size:18px;
+}
+
+.hero-text button{
+    padding:10px 20px;
+    background-color:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+/* Right image section */
+.hero-img{
+    flex:1;
+    text-align:center;
+}
+
+.hero-img img{
+    width:300px;
+    max-width:100%;
+}
+
+/* Mobile Responsive */
+@media (max-width:768px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-text h1{
+        font-size:30px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+
+<div class="hero-text">
+<h1>Welcome to My Website</h1>
+<p>This is my responsive hero page created using Flexbox.</p>
+<button>Learn More</button>
+</div>
+
+<div class="hero-img">
+<img src="https://via.placeholder.com/300" alt="Hero Image">
+</div>
+
+</div>
+
+</body>
+</html>
